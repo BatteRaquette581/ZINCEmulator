@@ -96,7 +96,7 @@ int main() {
                         emulator::mutex.lock();
                         emulator::running = true;
                         emulator::mutex.unlock();
-                        std::thread thread(emulator::loop, renderer);
+                        std::thread thread(emulator::loop);
                         thread.detach();
                     }
                 } else if (ImGui::MenuItem("Run", "Ctrl+R")) {
@@ -104,7 +104,7 @@ int main() {
                     emulator::loaded = !error;
                     emulator::running = !error;
                     if (!error) {
-                        std::thread thread(emulator::loop, renderer);
+                        std::thread thread(emulator::loop);
                         thread.detach();
                     }
                 }
